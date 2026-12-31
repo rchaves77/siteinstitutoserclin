@@ -171,3 +171,410 @@
     color: white !important;
   }
 }
+
+/* --- SITE PÚBLICO SERCLIN + SISTEMA EDITORIAL MARINHO & DOURADO --- */
+.serclin-public {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  --serclin-navy: #071a38;
+  --serclin-navy-mid: #0c2344;
+  --serclin-gold: #d4a84b;
+  --serclin-gold-light: #e8c266;
+  --serclin-gold-dark: #b6862c;
+  --serclin-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --serclin-io: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.serclin-public h1,
+.serclin-public h2,
+.serclin-public .font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em;
+}
+
+.serclin-public h1 {
+  font-weight: 400 !important;
+}
+
+.serclin-public h3 {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* Garante leitura confortável e alinhamento uniforme em todo o site */
+.serclin-public main p {
+  font-size: max(0.97rem, 15.5px);
+  line-height: 1.68;
+  font-weight: 400;
+}
+
+.serclin-public main p:not(.text-center) {
+  text-align: left;
+}
+
+.serclin-public main li {
+  font-size: max(0.95rem, 15px);
+  line-height: 1.6;
+  text-align: left;
+}
+
+.serclin-gold-text {
+  color: #e0b85a;
+}
+
+@supports (background-clip: text) {
+  .serclin-gold-text {
+    background-image: linear-gradient(120deg, #f0cf7b 0%, #d4a84b 55%, #c29134 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}
+
+.serclin-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(120deg, #c29032 0%, #ddb255 52%, #edc973 100%);
+  color: #ffffff;
+  font-family: "Onest", system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 15px 28px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 10px 24px -6px rgba(194, 144, 50, 0.48);
+  transition: transform 160ms var(--serclin-out), filter 160ms ease, box-shadow 160ms ease;
+}
+
+.serclin-btn-gold:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .serclin-btn-gold:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 14px 28px -6px rgba(194, 144, 50, 0.58);
+  }
+}
+
+.serclin-btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(120deg, #c29032 0%, #ddb255 52%, #edc973 100%);
+  color: #ffffff;
+  font-family: "Onest", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 10px 24px -6px rgba(194, 144, 50, 0.45);
+  transition: transform 160ms var(--serclin-out), filter 160ms ease;
+}
+
+.serclin-btn-whatsapp:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .serclin-btn-whatsapp:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+}
+
+.serclin-pattern-light {
+  background-color: #f7f8fb;
+  background-image: radial-gradient(rgba(7, 26, 56, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.serclin-hero {
+  position: relative;
+  background: #071a38;
+  color: #ffffff;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 112px 0 80px;
+  overflow: hidden;
+}
+
+.serclin-hero #gc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.serclin-hero #gc.isLoaded {
+  opacity: 1;
+}
+
+.serclin-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(4, 12, 28, 0.62) 100%),
+    linear-gradient(90deg, rgba(5, 16, 36, 0.58), rgba(5, 16, 36, 0.16) 55%, transparent);
+}
+
+.serclin-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: min(1160px, 100% - 40px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px;
+  align-items: center;
+}
+
+.serclin-hero-copy {
+  min-width: 0;
+}
+
+.serclin-hero-copy h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(36px, 4.4vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+.serclin-title-emphasis {
+  color: #e0b85a;
+}
+
+@supports (background-clip: text) {
+  .serclin-title-emphasis {
+    background-image: linear-gradient(125deg, #f3d382 0%, #d4a84b 55%, #c29134 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}
+
+.serclin-hero-sub {
+  margin: 24px 0 32px;
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 540px;
+  color: #cbd5e1;
+}
+
+/* Stage de 3 painéis expansíveis (Hero Verus) */
+.serclin-stage {
+  --h: clamp(290px, 34vw, 440px);
+  --s: 68px;
+  --g: 14px;
+  display: flex;
+  gap: var(--g);
+  height: calc(var(--h) * 1.12);
+}
+
+.serclin-p {
+  position: relative;
+  flex: none;
+  width: var(--s);
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 90px 0 90px 0;
+  transition: width 0.85s var(--serclin-io);
+}
+
+.serclin-p.open {
+  width: calc(var(--h) * 0.897);
+}
+
+.serclin-pw {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--h) * 0.897);
+  height: 100%;
+}
+
+.serclin-pw > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.12);
+  transition: filter 0.55s ease-in-out;
+}
+
+.serclin-p:not(.open) .serclin-pw > img,
+.serclin-p.dim .serclin-pw > img {
+  filter: brightness(0.42) saturate(0.85);
+}
+
+.serclin-n {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 29px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0d1b3a;
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.48);
+  opacity: 0;
+  --tw: min(240px, calc(var(--h) * 0.897 * 0.84 - 60px));
+  pointer-events: none;
+}
+
+.serclin-n i {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c29032, #e8c266);
+  display: grid;
+  place-items: center;
+}
+
+.serclin-n .serclin-tx {
+  text-align: left;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.serclin-n b {
+  display: block;
+  font-family: "Onest", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0d1b3a;
+}
+
+.serclin-n span {
+  display: block;
+  font-size: 12px;
+  color: #4a5570;
+}
+
+.serclin-n.in {
+  opacity: 1;
+}
+
+.serclin-n.in .serclin-tx {
+  max-width: var(--tw);
+  margin-left: 12px;
+  padding-right: 12px;
+  opacity: 1;
+}
+
+.serclin-n.go {
+  animation: serclin-land 4.5s linear both;
+}
+
+.serclin-n.go .serclin-tx {
+  animation: serclin-tx 4.5s ease-in-out both;
+}
+
+@keyframes serclin-land {
+  0%, 100% {
+    opacity: 0;
+  }
+  13%, 92% {
+    opacity: 1;
+  }
+}
+
+@keyframes serclin-tx {
+  0%, 13% {
+    max-width: 0;
+    margin-left: 0;
+    padding-right: 0;
+    opacity: 0;
+  }
+  21%, 85% {
+    max-width: var(--tw);
+    margin-left: 12px;
+    padding-right: 12px;
+    opacity: 1;
+  }
+  92%, 100% {
+    max-width: 0;
+    margin-left: 0;
+    padding-right: 0;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .serclin-hero {
+    min-height: 0;
+    padding: 108px 0 60px;
+  }
+  .serclin-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .serclin-stage {
+    --h: 270px;
+    --s: 44px;
+    --g: 10px;
+    height: var(--h);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .serclin-p {
+    transition-duration: 0.65s;
+  }
+  .serclin-n.go {
+    animation-duration: 2.8s;
+  }
+  .serclin-n.go .serclin-tx {
+    animation-duration: 2.8s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serclin-p,
+  .serclin-pw > img,
+  .serclin-btn-whatsapp {
+    transition: none !important;
+  }
+  .serclin-n.go,
+  .serclin-n.go .serclin-tx {
+    animation: none !important;
+  }
+}
